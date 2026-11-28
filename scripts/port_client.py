@@ -303,24 +303,29 @@ def main() -> int:
 .stu-page {
   /* The DSH alias layer, mapped onto this app's theme tokens once, so every rule below (and
      every fallback it carries) follows the Hermes palette in light and dark alike. */
-  --dsw-alias-bg-base: var(--ui-bg-primary, #fff);
+  /* Raised surfaces (cards, the dialog, specimen sheets) take the app's editor/card
+     fill, NOT --ui-bg-primary: that token is a translucent wash meant to sit over the
+     window, so text drawn on it lands at ~1.1:1. Form wells take --ui-bg-input, which
+     is a solid. */
+  --dsw-alias-bg-base: var(--ui-bg-editor, #fff);
+  --dsw-alias-bg-input: var(--ui-bg-input, #fcfcfc);
   --dsw-alias-bg-layer-1: var(--ui-bg-secondary, rgba(127,127,127,.04));
   --dsw-alias-bg-layer-2: var(--ui-bg-tertiary, rgba(127,127,127,.10));
   --dsw-alias-bg-mask-1: rgba(0, 0, 0, .45);
   --dsw-alias-bg-mask-drop: rgba(0, 0, 0, .28);
-  --dsw-alias-border-l1: var(--ui-stroke-secondary, rgba(127,127,127,.24));
+  --dsw-alias-border-l1: var(--dt-border, var(--ui-stroke-secondary, rgba(127,127,127,.24)));
   --dsw-alias-border-l2: var(--ui-stroke-tertiary, rgba(127,127,127,.42));
   --dsw-alias-border-l3: var(--ui-stroke-quaternary, rgba(127,127,127,.5));
-  --dsw-alias-brand-primary: var(--ui-accent, #3b6ef6);
-  --dsw-alias-card-fill: var(--ui-bg-card, rgba(127,127,127,.04));
+  --dsw-alias-brand-primary: var(--theme-primary, var(--ui-accent, #3b6ef6));
+  --dsw-alias-card-fill: var(--ui-bg-editor, rgba(127,127,127,.04));
   --dsw-alias-card-fill-hover: var(--ui-control-hover-background, rgba(127,127,127,.08));
   --dsw-alias-interactive-bg-hover: var(--ui-control-hover-background, rgba(127,127,127,.08));
   --dsw-alias-label-primary: var(--ui-text-primary, #111827);
-  --dsw-alias-label-primary-foreground: var(--ui-bg-primary, #fff);
+  --dsw-alias-label-primary-foreground: var(--dt-primary-foreground, #fcfcfc);
   --dsw-alias-label-quaternary: var(--ui-text-quaternary, #9ca3af);
   --dsw-alias-label-secondary: var(--ui-text-secondary, #6b7280);
   --dsw-alias-label-tertiary: var(--ui-text-tertiary, #9ca3af);
-  --dsw-alias-link: var(--ui-accent, #3b6ef6);
+  --dsw-alias-link: var(--theme-primary, var(--ui-accent, #3b6ef6));
   --dsw-alias-state-error-primary: var(--ui-red, #c62828);
   --dsw-alias-state-success-primary: var(--ui-green, #2e7d32);
   --dsw-alias-toast-bg: var(--ui-bg-elevated, #353636);
@@ -676,6 +681,48 @@ def main() -> int:
 .stu-review { height: auto; max-height: min(92vh, 900px); }
 .stu-review .stu-dialogbody { flex: 0 1 auto; }
 .stu-review .stu-actions { padding-top: 2px; }""",
+    )
+
+    swap(
+        """.stu-input, .stu-select, .stu-area {
+  height: 28px; padding: 0 8px; box-sizing: border-box;
+  border: 1px solid var(--dsw-alias-border-l1, rgba(127,127,127,.24)); border-radius: 7px;
+  background: var(--dsw-alias-bg-base, #fff); color: var(--dsw-alias-label-primary, #111827);""",
+        """.stu-input, .stu-select, .stu-area {
+  height: 28px; padding: 0 8px; box-sizing: border-box;
+  border: 1px solid var(--dsw-alias-border-l1, rgba(127,127,127,.24)); border-radius: 7px;
+  /* A solid well, and a native control told which scheme to paint its own dropdown in. */
+  background: var(--dsw-alias-bg-input, var(--dsw-alias-bg-base, #fff));
+  color: var(--dsw-alias-label-primary, #111827);
+  color-scheme: light dark;
+  -webkit-appearance: none; appearance: none;""",
+    )
+
+    swap(
+        """.stu-swatch input[type="color"] {
+  width: 36px; height: 28px; padding: 0; cursor: pointer;
+  border: 1px solid var(--dsw-alias-border-l1, rgba(127,127,127,.24)); border-radius: 6px;
+  background: var(--dsw-alias-bg-base, #fff);
+}""",
+        """.stu-swatch input[type="color"] {
+  width: 36px; height: 28px; padding: 0; cursor: pointer;
+  border: 1px solid var(--dsw-alias-border-l1, rgba(127,127,127,.24)); border-radius: 6px;
+  background: var(--dsw-alias-bg-input, var(--dsw-alias-bg-base, #fff));
+}""",
+    )
+
+    swap(
+        """.stu-kindselect option {
+  font-size: 16px; font-weight: 500;
+  color: var(--dsw-alias-label-primary, #111827);
+  background: var(--dsw-alias-bg-base, #fff);
+}""",
+        """.stu-kindselect option {
+  font-size: 16px; font-weight: 500;
+  /* The popup is painted by the UA from these two, so give it a solid pair. */
+  color: var(--dsw-alias-label-primary, #111827);
+  background: var(--dsw-alias-bg-input, var(--dsw-alias-bg-base, #fff));
+}""",
     )
 
     swap(
