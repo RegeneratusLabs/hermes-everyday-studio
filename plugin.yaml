@@ -1,0 +1,14 @@
+name: everyday-studio
+version: 0.1.0
+description: >-
+  A design studio in the sidebar: a guided brief composer, a works library, a
+  template gallery and a WCAG-gated brand kit, plus the studio design skill that
+  fills them. Records the designs Hermes delivers; previews and exports them.
+author: RegeneratusLabs
+license: MIT
+homepage: https://github.com/RegeneratusLabs/hermes-everyday-studio
+requires_hermes: ">=0.23.0"
+provides_tools:
+  - studio_library
+provides_skills:
+  - studio
